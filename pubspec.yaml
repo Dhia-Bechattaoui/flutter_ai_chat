@@ -1,6 +1,6 @@
 name: flutter_ai_chat
 description: AI chat interface with streaming responses and conversation management
-version: 0.0.1
+version: 0.1.0
 homepage: https://github.com/Dhia-Bechattaoui/flutter_ai_chat
 repository: https://github.com/Dhia-Bechattaoui/flutter_ai_chat
 issue_tracker: https://github.com/Dhia-Bechattaoui/flutter_ai_chat/issues

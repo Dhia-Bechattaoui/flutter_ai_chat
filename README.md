@@ -16,9 +16,9 @@ A modern, cross-platform AI chat interface built with Flutter that supports stre
 - ⚡ **Web Optimized** - Optimized web build with CanvasKit renderer for better performance
 - 🧪 **High Quality** - Analyzed with Pana, Flutter analyze, and Dart analysis
 
-## Screenshots
+## Preview
 
-*Screenshots will be added here*
+<img src="assets/example.gif" width="300" alt="Flutter AI Chat Example Preview">
 
 ## Platform Support
 
@@ -35,7 +35,7 @@ A modern, cross-platform AI chat interface built with Flutter that supports stre
 
 ### Prerequisites
 
-- Flutter SDK: >=3.24.0
+- Flutter SDK: >=3.32.0
 - Dart SDK: >=3.8.0
 - OpenAI API Key (for AI functionality)
 
@@ -53,12 +53,20 @@ flutter pub get
 ```
 
 3. Configure your OpenAI API key:
-   - Create a `.env` file in the root directory
+   - Create a `.env` file in the root directory (for package-level usage)
    - Add your API key: `OPENAI_API_KEY=your_api_key_here`
+   - For the example app, place the `.env` inside `example/.env`
 
-4. Run the app:
+4. Run the example app (recommended to see all features):
 ```bash
+cd example
 flutter run
+```
+
+5. Use the package in your app:
+```yaml
+dependencies:
+  flutter_ai_chat: ^0.1.0
 ```
 
 ### Web Deployment
@@ -81,9 +89,11 @@ Create a `.env` file in the root directory:
 OPENAI_API_KEY=your_openai_api_key_here
 ```
 
+For the example app, place the file at `example/.env` with the same key.
+
 ### API Configuration
 
-The app is configured to use OpenAI's GPT models by default. You can modify the configuration in `lib/services/ai_service.dart`.
+The app is configured to use OpenAI's GPT models by default. You can modify the configuration in `lib/services/ai_service.dart` (model, base URL, timeouts, headers).
 
 ## Architecture
 
@@ -115,8 +125,9 @@ lib/
 - `flutter` - Flutter SDK
 - `provider` - State management
 - `http` - HTTP client for API calls
-- `shared_preferences` - Local storage
-- `flutter_markdown` - Markdown rendering for AI responses
+- `dio` - HTTP client (used for streaming responses)
+- `shared_preferences` / `sqflite` - Local storage
+- `flutter_markdown_plus` - Markdown rendering for AI responses
 - `flutter_dotenv` - Environment variable management
 
 ### Development Dependencies
