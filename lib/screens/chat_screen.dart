@@ -1,9 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
-import 'package:flutter_ai_chat/providers/chat_provider.dart';
-import 'package:flutter_ai_chat/widgets/chat_input_widget.dart';
-import 'package:flutter_ai_chat/widgets/chat_message_widget.dart';
-import 'package:flutter_ai_chat/widgets/sidebar_widget.dart';
 import 'package:provider/provider.dart';
+
+import '../providers/chat_provider.dart';
+import '../widgets/chat_input_widget.dart';
+import '../widgets/chat_message_widget.dart';
+import '../widgets/sidebar_widget.dart';
 
 /// The main chat screen that displays conversations and messages.
 ///
@@ -47,111 +50,99 @@ class _ChatScreenState extends State<ChatScreen> {
   /// with a smooth animation curve.
   void _scrollToBottom() {
     if (_scrollController.hasClients) {
-      _scrollController.animateTo(
-        _scrollController.position.maxScrollExtent,
-        duration: const Duration(milliseconds: 300),
-        curve: Curves.easeOut,
+      unawaited(
+        _scrollController.animateTo(
+          _scrollController.position.maxScrollExtent,
+          duration: const Duration(milliseconds: 300),
+          curve: Curves.easeOut,
+        ),
       );
     }
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-        body: Consumer<ChatProvider>(
-          builder: (context, chatProvider, child) => Row(
-            children: [
-              // Sidebar
-              if (MediaQuery.of(context).size.width > 600)
-                SizedBox(
-                  width: 300,
-                  child: SidebarWidget(
-                    conversations: chatProvider.conversations,
-                    currentConversation: chatProvider.currentConversation,
-                    onConversationSelected: (conversationId) {
-                      chatProvider.selectConversation(conversationId);
-                    },
-                    onNewConversation: () {
-                      chatProvider.createNewConversation();
-                    },
-                    onConversationDeleted: (conversationId) {
-                      chatProvider.deleteConversation(conversationId);
-                    },
+  Widget build(final BuildContext context) => Scaffold(
+    body: Consumer<ChatProvider>(
+      builder: (final context, final chatProvider, final child) => Row(
+        children: [
+          // Sidebar
+          if (MediaQuery.of(context).size.width > 600)
+            SizedBox(
+              width: 300,
+              child: SidebarWidget(
+                conversations: chatProvider.conversations,
+                currentConversation: chatProvider.currentConversation,
+                onConversationSelected: chatProvider.selectConversation,
+                onNewConversation: chatProvider.createNewConversation,
+                onConversationDeleted: chatProvider.deleteConversation,
+              ),
+            ),
+
+          // Main chat area
+          Expanded(
+            child: Column(
+              children: [
+                // App bar
+                AppBar(
+                  title: Text(
+                    chatProvider.currentConversation?.title ?? 'New Chat',
+                    style: const TextStyle(fontSize: 18),
                   ),
-                ),
-
-              // Main chat area
-              Expanded(
-                child: Column(
-                  children: [
-                    // App bar
-                    AppBar(
-                      title: Text(
-                        chatProvider.currentConversation?.title ?? 'New Chat',
-                        style: const TextStyle(fontSize: 18),
-                      ),
-                      actions: [
-                        if (MediaQuery.of(context).size.width <= 600)
-                          IconButton(
-                            icon: const Icon(Icons.menu),
-                            onPressed: () {
-                              Scaffold.of(context).openDrawer();
-                            },
-                          ),
-                        IconButton(
-                          icon: const Icon(Icons.add),
-                          onPressed: () {
-                            chatProvider.createNewConversation();
-                          },
-                        ),
-                      ],
-                    ),
-
-                    // Chat messages
-                    Expanded(
-                      child: chatProvider.currentConversation == null
-                          ? _buildWelcomeScreen()
-                          : _buildChatMessages(chatProvider),
-                    ),
-
-                    // Chat input
-                    if (chatProvider.currentConversation != null)
-                      ChatInputWidget(
-                        onMessageSent: (message) {
-                          chatProvider.sendMessage(message);
-                          _scrollToBottom();
+                  actions: [
+                    if (MediaQuery.of(context).size.width <= 600)
+                      IconButton(
+                        icon: const Icon(Icons.menu),
+                        onPressed: () {
+                          Scaffold.of(context).openDrawer();
                         },
-                        isLoading: chatProvider.isLoading,
                       ),
+                    IconButton(
+                      icon: const Icon(Icons.add),
+                      onPressed: chatProvider.createNewConversation,
+                    ),
                   ],
                 ),
-              ),
-            ],
-          ),
-        ),
-        drawer: MediaQuery.of(context).size.width <= 600
-            ? Drawer(
-                child: SidebarWidget(
-                  conversations: context.read<ChatProvider>().conversations,
-                  currentConversation:
-                      context.read<ChatProvider>().currentConversation,
-                  onConversationSelected: (conversationId) {
-                    context
-                        .read<ChatProvider>()
-                        .selectConversation(conversationId);
-                    Navigator.pop(context);
-                  },
-                  onNewConversation: () {
-                    context.read<ChatProvider>().createNewConversation();
-                  },
-                  onConversationDeleted: (conversationId) {
-                    context
-                        .read<ChatProvider>()
-                        .deleteConversation(conversationId);
-                  },
+
+                // Chat messages
+                Expanded(
+                  child: chatProvider.currentConversation == null
+                      ? _buildWelcomeScreen()
+                      : _buildChatMessages(chatProvider),
                 ),
-              )
-            : null,
-      );
+
+                // Chat input
+                if (chatProvider.currentConversation != null)
+                  ChatInputWidget(
+                    onMessageSent: (final message) {
+                      unawaited(chatProvider.sendMessage(message));
+                      _scrollToBottom();
+                    },
+                    isLoading: chatProvider.isLoading,
+                  ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    ),
+    drawer: MediaQuery.of(context).size.width <= 600
+        ? Drawer(
+            child: Consumer<ChatProvider>(
+              builder: (final context, final chatProvider, final child) =>
+                  SidebarWidget(
+                    conversations: chatProvider.conversations,
+                    currentConversation: chatProvider.currentConversation,
+                    onConversationSelected: (final conversationId) {
+                      chatProvider.selectConversation(conversationId);
+                      Navigator.pop(context);
+                    },
+                    onNewConversation: chatProvider.createNewConversation,
+                    onConversationDeleted: chatProvider.deleteConversation,
+                  ),
+            ),
+          )
+        : null,
+  );
 
   /// Builds the welcome screen shown when no conversation is selected.
   ///
@@ -160,44 +151,42 @@ class _ChatScreenState extends State<ChatScreen> {
   /// - Description text
   /// - Button to start a new chat
   Widget _buildWelcomeScreen() => Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(
-              Icons.chat_bubble_outline,
-              size: 80,
-              color: Theme.of(context).colorScheme.primary.withValues(
-                    alpha: 0.6,
-                  ),
-            ),
-            const SizedBox(height: 24),
-            Text(
-              'Welcome to Flutter AI Chat',
-              style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                    color: Theme.of(context).colorScheme.onSurface,
-                  ),
-            ),
-            const SizedBox(height: 16),
-            Text(
-              'Start a new conversation to begin chatting with AI',
-              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                    color: Theme.of(context).colorScheme.onSurface.withValues(
-                          alpha: 0.7,
-                        ),
-                  ),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 32),
-            ElevatedButton.icon(
-              onPressed: () {
-                context.read<ChatProvider>().createNewConversation();
-              },
-              icon: const Icon(Icons.add),
-              label: const Text('Start New Chat'),
-            ),
-          ],
+    child: Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Icon(
+          Icons.chat_bubble_outline,
+          size: 80,
+          color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.6),
         ),
-      );
+        const SizedBox(height: 24),
+        Text(
+          'Welcome to Flutter AI Chat',
+          style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+            color: Theme.of(context).colorScheme.onSurface,
+          ),
+        ),
+        const SizedBox(height: 16),
+        Text(
+          'Start a new conversation to begin chatting with AI',
+          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+            color: Theme.of(
+              context,
+            ).colorScheme.onSurface.withValues(alpha: 0.7),
+          ),
+          textAlign: TextAlign.center,
+        ),
+        const SizedBox(height: 32),
+        ElevatedButton.icon(
+          onPressed: () {
+            context.read<ChatProvider>().createNewConversation();
+          },
+          icon: const Icon(Icons.add),
+          label: const Text('Start New Chat'),
+        ),
+      ],
+    ),
+  );
 
   /// Builds the chat messages list for the current conversation.
   ///
@@ -205,7 +194,7 @@ class _ChatScreenState extends State<ChatScreen> {
   /// and scroll behavior. Shows a helpful message if no messages exist.
   ///
   /// The [chatProvider] contains the current conversation state.
-  Widget _buildChatMessages(ChatProvider chatProvider) {
+  Widget _buildChatMessages(final ChatProvider chatProvider) {
     final messages = chatProvider.currentConversation!.messages;
 
     if (messages.isEmpty) {
@@ -218,7 +207,7 @@ class _ChatScreenState extends State<ChatScreen> {
       controller: _scrollController,
       padding: const EdgeInsets.all(16),
       itemCount: messages.length,
-      itemBuilder: (context, index) {
+      itemBuilder: (final context, final index) {
         final message = messages[index];
         return ChatMessageWidget(
           message: message,

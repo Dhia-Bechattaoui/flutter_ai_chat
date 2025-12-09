@@ -39,12 +39,12 @@ class ChatMessage {
   /// - 'timestamp': ISO 8601 formatted date string
   ///
   /// Throws a [FormatException] if the JSON is malformed.
-  factory ChatMessage.fromJson(Map<String, dynamic> json) => ChatMessage(
-        id: json['id'] as String,
-        content: json['content'] as String,
-        isUser: json['isUser'] as bool,
-        timestamp: DateTime.parse(json['timestamp'] as String),
-      );
+  factory ChatMessage.fromJson(final Map<String, dynamic> json) => ChatMessage(
+    id: json['id'] as String,
+    content: json['content'] as String,
+    isUser: json['isUser'] as bool,
+    timestamp: DateTime.parse(json['timestamp'] as String),
+  );
 
   /// Unique identifier for this message.
   final String id;
@@ -62,11 +62,11 @@ class ChatMessage {
   ///
   /// Returns a Map containing all the message data in JSON format.
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'content': content,
-        'isUser': isUser,
-        'timestamp': timestamp.toIso8601String(),
-      };
+    'id': id,
+    'content': content,
+    'isUser': isUser,
+    'timestamp': timestamp.toIso8601String(),
+  };
 
   /// Creates a copy of this message with some fields replaced.
   ///
@@ -77,21 +77,22 @@ class ChatMessage {
   /// final updatedMessage = message.copyWith(content: 'Updated content');
   /// ```
   ChatMessage copyWith({
-    String? id,
-    String? content,
-    bool? isUser,
-    DateTime? timestamp,
-  }) =>
-      ChatMessage(
-        id: id ?? this.id,
-        content: content ?? this.content,
-        isUser: isUser ?? this.isUser,
-        timestamp: timestamp ?? this.timestamp,
-      );
+    final String? id,
+    final String? content,
+    final bool? isUser,
+    final DateTime? timestamp,
+  }) => ChatMessage(
+    id: id ?? this.id,
+    content: content ?? this.content,
+    isUser: isUser ?? this.isUser,
+    timestamp: timestamp ?? this.timestamp,
+  );
 
   @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
+  bool operator ==(final Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
     return other is ChatMessage &&
         other.id == id &&
         other.content == content &&

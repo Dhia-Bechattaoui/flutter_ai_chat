@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_ai_chat/models/chat_message.dart';
+import '../models/chat_message.dart';
 
 /// A widget for displaying individual chat messages.
 ///
@@ -21,8 +21,8 @@ class ChatMessageWidget extends StatelessWidget {
   /// The [isLast] parameter indicates if this is the last message
   /// in the conversation (useful for spacing).
   const ChatMessageWidget({
-    super.key,
     required this.message,
+    super.key,
     this.isLast = false,
   });
 
@@ -35,101 +35,91 @@ class ChatMessageWidget extends StatelessWidget {
   final bool isLast;
 
   @override
-  Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(bottom: 16),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Avatar
-            CircleAvatar(
-              radius: 20,
-              backgroundColor: message.isUser
-                  ? Theme.of(context).colorScheme.primary
-                  : Theme.of(context).colorScheme.secondary,
-              child: Icon(
-                message.isUser ? Icons.person : Icons.smart_toy,
-                color: Colors.white,
-                size: 20,
-              ),
-            ),
+  Widget build(final BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: 16),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        // Avatar
+        CircleAvatar(
+          radius: 20,
+          backgroundColor: message.isUser
+              ? Theme.of(context).colorScheme.primary
+              : Theme.of(context).colorScheme.secondary,
+          child: Icon(
+            message.isUser ? Icons.person : Icons.smart_toy,
+            color: Colors.white,
+            size: 20,
+          ),
+        ),
 
-            const SizedBox(width: 12),
+        const SizedBox(width: 12),
 
-            // Message content
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+        // Message content
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Username and timestamp
+              Row(
                 children: [
-                  // Username and timestamp
-                  Row(
-                    children: [
-                      Text(
-                        message.isUser ? 'You' : 'AI Assistant',
-                        style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                              fontWeight: FontWeight.w600,
-                              color: Theme.of(context).colorScheme.onSurface,
-                            ),
-                      ),
-                      const SizedBox(width: 8),
-                      Text(
-                        _formatTimestamp(message.timestamp),
-                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                              color: Theme.of(context)
-                                  .colorScheme
-                                  .onSurface
-                                  .withValues(alpha: 0.6),
-                            ),
-                      ),
-                    ],
-                  ),
-
-                  const SizedBox(height: 4),
-
-                  // Message bubble
-                  Container(
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      color: message.isUser
-                          ? Theme.of(context).colorScheme.primary
-                          : Theme.of(context).colorScheme.surface,
-                      borderRadius: BorderRadius.circular(12),
-                      border: !message.isUser
-                          ? Border.all(
-                              color: Theme.of(context)
-                                  .colorScheme
-                                  .outline
-                                  .withValues(alpha: 0.2),
-                            )
-                          : null,
+                  Text(
+                    message.isUser ? 'You' : 'AI Assistant',
+                    style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                      fontWeight: FontWeight.w600,
+                      color: Theme.of(context).colorScheme.onSurface,
                     ),
-                    child: message.isUser
-                        ? Text(
-                            message.content,
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodyMedium
-                                ?.copyWith(
-                                  color:
-                                      Theme.of(context).colorScheme.onPrimary,
-                                ),
-                          )
-                        : SelectableText(
-                            message.content,
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodyMedium
-                                ?.copyWith(
-                                  color:
-                                      Theme.of(context).colorScheme.onSurface,
-                                ),
-                          ),
+                  ),
+                  const SizedBox(width: 8),
+                  Text(
+                    _formatTimestamp(message.timestamp),
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: Theme.of(
+                        context,
+                      ).colorScheme.onSurface.withValues(alpha: 0.6),
+                    ),
                   ),
                 ],
               ),
-            ),
-          ],
+
+              const SizedBox(height: 4),
+
+              // Message bubble
+              Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: message.isUser
+                      ? Theme.of(context).colorScheme.primary
+                      : Theme.of(context).colorScheme.surface,
+                  borderRadius: BorderRadius.circular(12),
+                  border: !message.isUser
+                      ? Border.all(
+                          color: Theme.of(
+                            context,
+                          ).colorScheme.outline.withValues(alpha: 0.2),
+                        )
+                      : null,
+                ),
+                child: message.isUser
+                    ? Text(
+                        message.content,
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: Theme.of(context).colorScheme.onPrimary,
+                        ),
+                      )
+                    : SelectableText(
+                        message.content,
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: Theme.of(context).colorScheme.onSurface,
+                        ),
+                      ),
+              ),
+            ],
+          ),
         ),
-      );
+      ],
+    ),
+  );
 
   /// Formats a timestamp into a human-readable relative time string.
   ///
@@ -140,7 +130,7 @@ class ChatMessageWidget extends StatelessWidget {
   /// - "5m ago" for messages 5 minutes old
   /// - "2h ago" for messages 2 hours old
   /// - "3d ago" for messages 3 days old
-  String _formatTimestamp(DateTime timestamp) {
+  String _formatTimestamp(final DateTime timestamp) {
     final now = DateTime.now();
     final difference = now.difference(timestamp);
 

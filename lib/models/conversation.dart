@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter_ai_chat/models/chat_message.dart';
+import '../models/chat_message.dart';
 
 /// Represents a conversation between a user and an AI assistant.
 ///
@@ -43,13 +43,14 @@ class Conversation {
   /// - 'updatedAt': ISO 8601 formatted date string (optional)
   ///
   /// Throws a [FormatException] if the JSON is malformed.
-  factory Conversation.fromJson(Map<String, dynamic> json) => Conversation(
+  factory Conversation.fromJson(final Map<String, dynamic> json) =>
+      Conversation(
         id: json['id'] as String,
         title: json['title'] as String,
         messages: (json['messages'] as List<dynamic>)
-            .map((msg) => ChatMessage.fromJson(
-                  msg as Map<String, dynamic>,
-                ))
+            .map(
+              (final msg) => ChatMessage.fromJson(msg as Map<String, dynamic>),
+            )
             .toList(),
         createdAt: DateTime.parse(json['createdAt'] as String),
         updatedAt: json['updatedAt'] != null
@@ -83,12 +84,12 @@ class Conversation {
   ///
   /// Returns a Map containing all the conversation data in JSON format.
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'title': title,
-        'messages': messages.map((msg) => msg.toJson()).toList(),
-        'createdAt': createdAt.toIso8601String(),
-        'updatedAt': updatedAt?.toIso8601String(),
-      };
+    'id': id,
+    'title': title,
+    'messages': messages.map((final msg) => msg.toJson()).toList(),
+    'createdAt': createdAt.toIso8601String(),
+    'updatedAt': updatedAt?.toIso8601String(),
+  };
 
   /// Creates a copy of this conversation with some fields replaced.
   ///
@@ -99,37 +100,32 @@ class Conversation {
   /// final updatedConversation = conversation.copyWith(title: 'New Title');
   /// ```
   Conversation copyWith({
-    String? id,
-    String? title,
-    List<ChatMessage>? messages,
-    DateTime? createdAt,
-    DateTime? updatedAt,
-  }) =>
-      Conversation(
-        id: id ?? this.id,
-        title: title ?? this.title,
-        messages: messages ?? this.messages,
-        createdAt: createdAt ?? this.createdAt,
-        updatedAt: updatedAt ?? this.updatedAt,
-      );
+    final String? id,
+    final String? title,
+    final List<ChatMessage>? messages,
+    final DateTime? createdAt,
+    final DateTime? updatedAt,
+  }) => Conversation(
+    id: id ?? this.id,
+    title: title ?? this.title,
+    messages: messages ?? this.messages,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
 
   /// Adds a new message to this conversation.
   ///
   /// The [message] is added to the end of the messages list,
   /// and the [updatedAt] timestamp is automatically updated.
-  Conversation addMessage(ChatMessage message) => copyWith(
-        messages: [...messages, message],
-        updatedAt: DateTime.now(),
-      );
+  Conversation addMessage(final ChatMessage message) =>
+      copyWith(messages: [...messages, message], updatedAt: DateTime.now());
 
   /// Updates the title of this conversation.
   ///
   /// The [newTitle] replaces the current title, and the [updatedAt]
   /// timestamp is automatically updated.
-  Conversation updateTitle(String newTitle) => copyWith(
-        title: newTitle,
-        updatedAt: DateTime.now(),
-      );
+  Conversation updateTitle(final String newTitle) =>
+      copyWith(title: newTitle, updatedAt: DateTime.now());
 
   /// Whether this conversation has no messages.
   bool get isEmpty => messages.isEmpty;
@@ -143,8 +139,10 @@ class Conversation {
   ChatMessage? get lastMessage => messages.isNotEmpty ? messages.last : null;
 
   @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
+  bool operator ==(final Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
     return other is Conversation &&
         other.id == id &&
         other.title == title &&

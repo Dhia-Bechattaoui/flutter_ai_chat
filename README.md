@@ -2,6 +2,8 @@
 
 A modern, cross-platform AI chat interface built with Flutter that supports streaming responses and conversation management.
 
+<img src="assets/example.gif" width="300" alt="Flutter AI Chat Example">
+
 ## Features
 
 - 🤖 **AI Chat Interface** - Chat with AI models using OpenAI API
@@ -11,7 +13,7 @@ A modern, cross-platform AI chat interface built with Flutter that supports stre
 - 🎨 **Modern UI/UX** - Beautiful Material Design 3 interface with light/dark themes
 - 📱 **Responsive Design** - Adapts to different screen sizes and orientations
 - 🔒 **Secure** - Secure API key management and data handling
-- ⚡ **WASM Compatible** - WebAssembly support for web platform
+- ⚡ **Web Optimized** - Optimized web build with CanvasKit renderer for better performance
 - 🧪 **High Quality** - Analyzed with Pana, Flutter analyze, and Dart analysis
 
 ## Screenshots
@@ -33,8 +35,8 @@ A modern, cross-platform AI chat interface built with Flutter that supports stre
 
 ### Prerequisites
 
-- Flutter SDK: ^3.16.0
-- Dart SDK: ^3.2.0
+- Flutter SDK: >=3.24.0
+- Dart SDK: >=3.8.0
 - OpenAI API Key (for AI functionality)
 
 ### Installation
@@ -61,11 +63,13 @@ flutter run
 
 ### Web Deployment
 
-For web deployment with WASM support:
+For web deployment with optimized rendering:
 
 ```bash
 flutter build web --web-renderer canvaskit
 ```
+
+This uses CanvasKit renderer for better performance and consistency across browsers.
 
 ## Configuration
 
@@ -87,7 +91,7 @@ The project follows a clean architecture pattern with the following structure:
 
 ```
 lib/
-├── main.dart                 # App entry point
+├── flutter_ai_chat.dart     # Package exports
 ├── models/                   # Data models
 │   ├── chat_message.dart    # Chat message model
 │   └── conversation.dart    # Conversation model
@@ -112,7 +116,8 @@ lib/
 - `provider` - State management
 - `http` - HTTP client for API calls
 - `shared_preferences` - Local storage
-- `flutter_markdown` - Markdown rendering
+- `flutter_markdown` - Markdown rendering for AI responses
+- `flutter_dotenv` - Environment variable management
 
 ### Development Dependencies
 - `flutter_lints` - Code quality rules
@@ -128,7 +133,7 @@ This project maintains high code quality standards:
 - ✅ **Flutter Analyze** - No analysis issues
 - ✅ **Dart Analysis** - Clean code standards
 - ✅ **Linting** - Strict linting rules
-- ✅ **Testing** - Comprehensive test coverage
+- ✅ **Testing** - Comprehensive test coverage including unit tests for services, models, and providers
 
 ## Contributing
 

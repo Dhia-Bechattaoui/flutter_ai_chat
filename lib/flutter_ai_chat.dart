@@ -1,5 +1,4 @@
 // Export main classes
-export 'main.dart';
 export 'models/chat_message.dart';
 export 'models/conversation.dart';
 export 'providers/chat_provider.dart';
